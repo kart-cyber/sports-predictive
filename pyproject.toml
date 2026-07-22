@@ -1,0 +1,53 @@
+[project]
+name = "sportspredict"
+version = "0.1.0"
+description = "Point-in-time-correct sports outcome prediction and betting-edge backtesting pipeline (MLB + NBA to start, extensible)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    # --- data ingestion ---
+    "nba_api",
+    "pybaseball",
+    "requests",
+    # --- data / storage ---
+    "pandas",
+    "pyarrow",
+    "duckdb",
+    # --- modeling ---
+    "scikit-learn",
+    "xgboost",
+    # --- config / validation ---
+    "pydantic",
+    "pydantic-settings",
+    "pyyaml",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "mypy",
+    "jupyter",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sportspredict"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["sportspredict"]
+ignore_missing_imports = true

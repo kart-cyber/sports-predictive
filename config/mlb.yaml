@@ -1,0 +1,18 @@
+# MLB-specific settings (sources: pybaseball + MLB Stats API).
+
+sport: mlb
+
+seasons:
+  start: 2015
+  end: 2024
+
+rate_limit:
+  min_interval_seconds: 1.0
+  max_requests_per_minute: 30
+
+features:
+  rolling_windows: [7, 15, 30]   # last-N games
+  include_rest_days: true
+  include_home_away_splits: true
+  include_starting_pitcher: true
+  include_park_factors: true

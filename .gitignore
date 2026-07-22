@@ -1,0 +1,33 @@
+# secrets
+.env
+
+# data + artifacts (regenerable / large)
+data/cache/
+data/raw/
+data/interim/
+data/processed/
+artifacts/
+*.parquet
+*.duckdb
+
+# python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# notebooks
+.ipynb_checkpoints/
+
+# os / editor
+.DS_Store
+.idea/
+.vscode/

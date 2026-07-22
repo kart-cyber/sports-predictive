@@ -1,0 +1,18 @@
+# NBA-specific settings (source: nba_api).
+
+sport: nba
+
+seasons:
+  start: "2015-16"
+  end: "2024-25"
+
+rate_limit:
+  # nba_api is rate-sensitive; be conservative.
+  min_interval_seconds: 1.5
+  max_requests_per_minute: 20
+
+features:
+  rolling_windows: [5, 10, 20]   # last-N games
+  include_rest_days: true
+  include_home_away_splits: true
+  include_back_to_back: true
